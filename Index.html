@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Fraktion Shadow – Regeltest</title>
+<style>
+    body {
+        background-color: #0f0f14;
+        color: #e6e6e6;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+    }
+    h1, h2 {
+        text-align: center;
+        color: #8a5cff;
+    }
+    .quiz {
+        max-width: 900px;
+        margin: auto;
+        background: #181822;
+        padding: 25px;
+        border-radius: 10px;
+    }
+    .question {
+        margin-bottom: 20px;
+    }
+    .question h3 {
+        margin-bottom: 10px;
+    }
+    label {
+        display: block;
+        margin-bottom: 5px;
+        cursor: pointer;
+    }
+    button {
+        background: #8a5cff;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #fff;
+        display: block;
+        margin: 20px auto;
+    }
+    button:hover {
+        background: #6d3eff;
+    }
+    #result {
+        text-align: center;
+        font-size: 20px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🌠 Fraktion Shadow – Regeltest 🌠</h1>
+<h2>20 schwere Fragen</h2>
+
+<div class="quiz" id="quiz"></div>
+
+<button onclick="checkAnswers()">Auswertung anzeigen</button>
+
+<div id="result"></div>
+
+<script>
+const questions = [
+{q:"Was ist bei Konflikten innerhalb der Fraktion vorgeschrieben?", a:["Öffentlich diskutieren","Ignorieren","Ruhig klären oder Leitung melden","Sofort PvP"], c:2},
+{q:"Welche Inhalte sind im Discord grundsätzlich verboten?", a:["Memes","NSFW & illegale Inhalte","Clips","Musik"], c:1},
+{q:"Wann ist PvP innerhalb der Fraktion erlaubt?", a:["Nie","Immer","Nur bei Krieg","Nur mit gegenseitigem Einverständnis"], c:3},
+{q:"Was passiert bei Verrat an der Fraktion?", a:["Verwarnung","Rechteentzug","Sofortiger Ausschluss","Temporärer Bann"], c:2},
+{q:"Wer darf Ränge vergeben?", a:["Admins","Jeder Officer","Fraktionsleitung","Discord Mods"], c:2},
+{q:"Was ist bei Umbauten an der Base nötig?", a:["Mehrheit","Gar nichts","Erlaubnis","Abstimmung"], c:2},
+{q:"Was ist bei Farmen & Redstone wichtig?", a:["Groß","Effizient","Lagarm & serverkonform","Automatisch"], c:2},
+{q:"Wie wird Rangmissbrauch behandelt?", a:["Ignoriert","Belohnt","Bestraft","Geduldet"], c:2},
+{q:"Was zählt als Fraktionsinternes Vergehen?", a:["PvP extern","Griefing intern","Handel","Chatten"], c:1},
+{q:"Ist Werbung erlaubt?", a:["Ja","Nur YouTube","Nein","Mit Erlaubnis"], c:2},
+{q:"Welche Sanktion ist NICHT möglich?", a:["Verwarnung","Rechteentzug","Serverban","Permanenter Ausschluss"], c:2},
+{q:"Wer entscheidet über das Strafmaß?", a:["Serverteam","Discord Mods","Abstimmung","Fraktionsleitung"], c:3},
+{q:"Was gilt bei Unwissenheit?", a:["Keine Strafe","Einmalig okay","Schützt nicht","Nur Verwarnung"], c:2},
+{q:"Wann tritt das Regelwerk in Kraft?", a:["Nach Abstimmung","Nach Discord-Ankündigung","Bei Veröffentlichung","Nach 24h"], c:2},
+{q:"Was ist im Voice-Chat verboten?", a:["Reden","Schreien & Soundboards","AFK","Zuhören"], c:1},
+{q:"Was ist bei Diebstahl?", a:["Warnung","Temporär","Strengstens verboten","Erlaubt"], c:2},
+{q:"Welche Inhalte sind politisch verboten?", a:["Alle","Extrem politische","Wahlen","Meinungen"], c:1},
+{q:"Was ist Flooding?", a:["PvP","Viele Nachrichten","Handel","Griefing"], c:1},
+{q:"Werbung für andere Fraktionen?", a:["Erlaubt","Nur privat","Verboten","Teilweise"], c:2},
+{q:"Was beschreibt Fraktion Shadow am besten?", a:["Solo","Chaotisch","Loyal & stark","Anarchie"], c:2}
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `<h3>${index+1}. ${item.q}</h3>` +
+        item.a.map((ans,i)=>`
+        <label>
+            <input type="radio" name="q${index}" value="${i}">
+            ${ans}
+        </label>`).join("");
+    quiz.appendChild(div);
+});
+
+function checkAnswers(){
+    let score = 0;
+    questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if(selected && parseInt(selected.value) === item.c){
+            score++;
+        }
+    });
+    document.getElementById("result").innerHTML =
+        `🖤 Ergebnis: <b>${score} / ${questions.length}</b><br>` +
+        (score >= 16 ? "🔥 Aufnahme würdig!" : "❌ Regeln nochmal lernen!");
+}
+</script>
+
+</body>
+</html>
